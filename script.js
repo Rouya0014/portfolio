@@ -396,5 +396,20 @@ function resetAFK(){if(afkOn)return;clearTimeout(afkT);afkT=setTimeout(startAFK,
 ["mousemove","keydown","scroll","touchstart"].forEach(function(ev){document.addEventListener(ev,resetAFK,{passive:true})});
 resetAFK();
 
+/* === EMAIL (obfuscated — reconstructed at runtime, invisible to plain-text scrapers) === */
+(function(){
+  var user=["j","a","n","i","t","o","r","-","m","u","m","b","o","-","d","i","a","l"];
+  var domain=["d","u","c","k",".","c","o","m"];
+  var addr=user.join("")+"@"+domain.join("");
+  var slot=document.getElementById("email-slot");
+  if(slot){
+    var a=document.createElement("a");
+    a.href="mailto:"+addr;
+    a.textContent=addr;
+    slot.innerHTML="";
+    slot.appendChild(a);
+  }
+})();
+
 /* === BOOT === */
 bootTerm();
