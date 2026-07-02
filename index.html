@@ -42,8 +42,9 @@
       <p class="hgr">Hello, je suis</p>
       <h1 class="hn" id="hn"></h1>
       <p class="hrl">Administrateur Système &amp; Réseau</p>
+      <p class="hhi">// passe ta souris sur les lettres</p>
     </div>
-    <div class="win hwrap" onclick="document.getElementById('tin').focus()">
+    <div class="win hwrap" id="hwrap">
       <div class="wc">
         <div class="tls"><div class="tl tl-r"></div><div class="tl tl-y"></div><div class="tl tl-g"></div></div>
         <div class="wt"><span class="wtp">portfolio.sh</span>&thinsp;&mdash;&thinsp;<span class="wtf">zsh</span>&thinsp;&mdash;&thinsp;120&times;30</div>
@@ -304,12 +305,12 @@
 <footer>&copy; 2025 <span class="fa">Théo T.</span> &mdash; <span class="fa">root@portfolio</span> &middot; All rights reserved.</footer>
 
 <!-- Modal -->
-<div id="pm" onclick="if(event.target===this)cm()">
+<div id="pm">
   <div class="pwin">
     <div class="pwc">
       <div class="tls"><div class="tl tl-r"></div><div class="tl tl-y"></div><div class="tl tl-g"></div></div>
       <div class="wt" id="pfn"></div>
-      <button class="pcx" onclick="cm()">&#10005; fermer</button>
+      <button class="pcx" id="pcx">&#10005; fermer</button>
     </div>
     <div class="pbd" id="pbd"></div>
   </div>
