@@ -53,7 +53,7 @@ var SKILLS = [
   {t:"TCP/IP",c:"r"},{t:"Pfsense",c:"r"},{t:"OPNsense",c:"r"},{t:"Stormshield",c:"r"},
   {t:"Wireshark",c:"r"},{t:"Câblage / Brassage",c:"r"},{t:"POS",c:"r"},{t:"Hardening",c:"r"},{t:"VoIP",c:"r"},
   {t:"Centreon",c:"c"},{t:"Checkmk",c:"c"},{t:"Zabbix",c:"c"},{t:"Eyes of Networks",c:"c"},{t:"Beszel",c:"c"},{t:"GLPI",c:"c"},{t:"Conception d'infra",c:"c"},
-  {t:"PowerShell",c:"s"},{t:"Bash",c:"s"},{t:"SQL",c:"s"},{t:"Gestion de projet",c:"s"},{t:"Helpdesk N1/N2",c:"s"}
+  {t:"PowerShell",c:"s"},{t:"Bash",c:"s"},{t:"Git",c:"s"},{t:"SQL",c:"s"},{t:"Gestion de projet",c:"s"},{t:"Helpdesk N1/N2",c:"s"}
 ];
 
 /* Monochrome icons (currentColor, inherit each bubble's accent) */
@@ -92,6 +92,7 @@ var ICONS={
   "Bash":'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><rect x="1" y="2" width="14" height="12" rx="1.4"/><path d="M3.3 6l2.4 2.5-2.4 2.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="7.3" y1="11" x2="11.3" y2="11" stroke-linecap="round"/></svg>',
   "SQL":'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.1"><ellipse cx="8" cy="3.3" rx="6" ry="2"/><path d="M2 3.3v9.4c0 1.1 2.7 2 6 2s6-.9 6-2V3.3"/><path d="M2 8c0 1.1 2.7 2 6 2s6-.9 6-2"/></svg>',
   "Gestion de projet":'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="2" width="13" height="12" rx="1"/><line x1="6" y1="2" x2="6" y2="14"/><line x1="10.5" y1="2" x2="10.5" y2="14"/><rect x="2.6" y="3.6" width="2.2" height="2.2" rx=".3" fill="currentColor" stroke="none"/><rect x="7.1" y="3.6" width="2.2" height="2.2" rx=".3" fill="currentColor" stroke="none"/><rect x="2.6" y="7" width="2.2" height="2.2" rx=".3" fill="currentColor" stroke="none"/></svg>',
+  "Git":'<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="4" cy="3.5" r="1.6"/><circle cx="4" cy="12.5" r="1.6"/><circle cx="11.5" cy="7.5" r="1.6"/><path d="M4 5.1v5.8" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M4 6.5a5 5 0 0 0 5 5h1.1" stroke="currentColor" stroke-width="1.3" fill="none"/></svg>',
   "Helpdesk N1/N2":'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.3"/><circle cx="8" cy="8" r="2.6"/><line x1="3.5" y1="3.5" x2="6" y2="6"/><line x1="12.5" y1="3.5" x2="10" y2="6"/><line x1="3.5" y1="12.5" x2="6" y2="10"/><line x1="12.5" y1="12.5" x2="10" y2="10"/></svg>'
 };
 
