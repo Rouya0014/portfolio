@@ -28,13 +28,12 @@ var PROJ = {
     {n:2,title:"Déploiement de services",items:["Stack multimédia self-hosted en conteneurs","Monitoring léger des ressources avec Beszel","Veille techno continue sur les nouveaux outils self-hosted"]},
     {n:3,title:"Maintenance",items:["Mises à jour des images automatisées via Dockhand","Nettoyage des images et volumes inutilisés via Dockhand","État du parc directement visible dans Dockhand, sans script de supervision dédié"]}
   ]},
-  "automatisation":{title:"Scripts d'Automatisation",file:"automatisation.sh",techs:["PowerShell","Bash","AD Module","Exchange","Cron","SSH"],status:"online",
+  "automatisation":{title:"Scripts d'Automatisation",file:"automatisation.sh",techs:["PowerShell","Bash","AD Module","Exchange"],status:"online",
     img:"images/automatisation.jpg",
     steps:[
     {n:1,title:"PowerShell — Exchange & Provisioning AD",items:["Création et configuration de boîtes aux lettres Exchange","Création d'utilisateurs en masse depuis un CSV, attribution des groupes par département","Génération de mots de passe sécurisés et notification par mail"]},
     {n:2,title:"PowerShell — GPO & Rapports",items:["Création et liaison de GPO via PowerShell (New-GPO / Set-GPLink)","Gestion des groupes AD (membres, périmètre, nettoyage inactifs)","Rapport hebdomadaire des comptes inactifs (+90 jours)"]},
-    {n:3,title:"Bash — Collecte d'informations VM",items:["Récupération CPU, RAM, disques, réseau via commandes système","Parsing avec grep, awk, sed pour structurer les données","Export au format texte/CSV lisible"]},
-    {n:4,title:"Bash — Automatisation & contexte DGFiP",items:["Exécution automatique via cron job, connexion SSH sur les VMs distantes","Script de collecte pré-intervention (état des VMs avant arrêt)","Vérification de l'état des services critiques post-redémarrage"]}
+    {n:3,title:"Bash — Collecte d'informations VM",items:["Récupération CPU, RAM, disques, réseau via commandes système","Parsing avec grep, awk, sed pour structurer les données","Export au format texte/CSV lisible"]}
   ]}
 };
 
@@ -43,7 +42,7 @@ var CARDS = [
   {id:"network-sec",   name:"Sécurité Réseau & Firewall",     desc:"Pfsense, OPNsense, Stormshield : segmentation VLAN, filtrage et analyse de trafic.",  techs:["Pfsense","OPNsense","Stormshield"],status:"online"},
   {id:"supervision",   name:"Stack de Supervision",           desc:"Centreon, Checkmk, Zabbix : surveillance hôtes, services, seuils et alertes mail.",    techs:["Centreon","Checkmk","Zabbix"],     status:"online"},
   {id:"homelab-docker",name:"Homelab Docker",                 desc:"Portainer et Dockhand pour la gestion, stack multimédia et monitoring léger avec Beszel.", techs:["Portainer","Dockhand","Beszel"],    status:"online"},
-  {id:"automatisation",name:"Scripts d'Automatisation",       desc:"PowerShell pour Exchange, AD et GPO ; Bash pour la collecte d'infos VM et les tâches planifiées.", techs:["PowerShell","Bash","Cron"], status:"online"}
+  {id:"automatisation",name:"Scripts d'Automatisation",       desc:"PowerShell pour Exchange, AD et GPO ; Bash pour la collecte d'informations sur les VMs.", techs:["PowerShell","Bash","AD"], status:"online"}
 ];
 
 var SKILLS = [
@@ -183,7 +182,7 @@ var CMDS={
   ]},
   whoami:function(){return[
     {c:"tr-ok",t:"Théo T. — Administrateur Système & Réseau"},
-    {c:"tr-out",t:"DGFiP / ESI 35  ·  Alternance 2024→2026"},
+    {c:"tr-out",t:"Secteur public  ·  Alternance 2024→2026"},
     {c:"tr-out",t:"CSNA · CCNA 1&3 · RNCP N6 ASR (ENI)"},
     {c:"tr-out",t:"Statut : Ouvert aux opportunités (sept. 2026)"}
   ]},
@@ -193,7 +192,7 @@ var CMDS={
       Object.keys(PROJ).forEach(function(k){r.push({c:"tr-out",t:"  -rw-r--r--  "+PROJ[k].file})});
       return r;
     }
-    return[{c:"tr-out",t:"drwxr-xr-x  profil/"},{c:"tr-out",t:"drwxr-xr-x  stack/"},{c:"tr-out",t:"drwxr-xr-x  labo/"},{c:"tr-out",t:"drwxr-xr-x  xp/"},{c:"tr-out",t:"drwxr-xr-x  cursus/"},{c:"tr-out",t:"drwxr-xr-x  contact/"}];
+    return[{c:"tr-out",t:"drwxr-xr-x  profil/"},{c:"tr-out",t:"drwxr-xr-x  stack/"},{c:"tr-out",t:"drwxr-xr-x  labo/"},{c:"tr-out",t:"drwxr-xr-x  cursus/"},{c:"tr-out",t:"drwxr-xr-x  contact/"}];
   },
   projects:function(){
     var r=[{c:"tr-info",t:"Projets disponibles :"}];
@@ -209,7 +208,7 @@ var CMDS={
   },
   cd:function(a){
     var t=(a[0]||"").replace("./","").replace("/","");
-    var v=["profil","stack","labo","xp","cursus","contact"];
+    var v=["profil","stack","labo","cursus","contact"];
     if(!t)return[{c:"tr-err",t:"cd: argument manquant"}];
     if(v.indexOf(t)<0)return[{c:"tr-err",t:"cd: "+t+": répertoire introuvable"}];
     setTimeout(function(){var el=document.getElementById(t);if(el)el.scrollIntoView({behavior:"smooth"})},300);
@@ -347,9 +346,6 @@ new IntersectionObserver(function(entries){
 },{threshold:.1}).observe(arena);
 
 /* === OBSERVERS === */
-var tlw=document.getElementById("tlw");
-new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add("vis")})},{threshold:.15}).observe(tlw);
-
 var navLinks=document.querySelectorAll(".nl");
 var secObs=new IntersectionObserver(function(entries){
   entries.forEach(function(e){
