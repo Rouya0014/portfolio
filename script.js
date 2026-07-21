@@ -130,7 +130,7 @@ function bootTerm(){
   var seq=[
     {t:"cmd",v:"./portfolio --launch"},
     {t:"ok", v:"[OK] Portfolio de Théo T. chargé."},
-    {t:"ok", v:"[OK] Modules : profil, stack, labo, xp, cursus"},
+    {t:"ok", v:"[OK] Modules : profil, stack, labo, cursus"},
     {t:"info",v:"[INFO] Tapez 'help' pour voir les commandes."}
   ];
   var i=0,ci=0,el=null;
